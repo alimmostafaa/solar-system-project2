@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System - Planets Info</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://www.solarsystemscope.com/textures/download/2k_stars_milky_way.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      margin: 20px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 5px black;
+    }
+    .planet-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px;
+    }
+    .planet {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .planet:hover {
+      transform: scale(1.1);
+    }
+    .planet img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      box-shadow: 0 0 15px white;
+    }
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      color: white;
+      padding: 40px;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+    .popup-content {
+      background: rgba(20, 20, 30, 0.95);
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 800px;
+      text-align: left;
+      box-shadow: 0 0 15px #000;
+    }
+    .popup img {
+      display: block;
+      margin: 10px auto;
+      max-width: 250px;
+      border-radius: 10px;
+    }
+    .close-btn {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      color: red;
+    }
+    h2 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌌 Solar System Planets Info</h1>
+  <div class="planet-container">
+    <div class="planet" onclick="openPopup('mercury')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" alt="Mercury">
+      <p>Mercury</p>
+    </div>
+    <div class="planet" onclick="openPopup('venus')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" alt="Venus">
+      <p>Venus</p>
+    </div>
+    <div class="planet" onclick="openPopup('earth')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" alt="Earth">
+      <p>Earth</p>
+    </div>
+    <div class="planet" onclick="openPopup('mars')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" alt="Mars">
+      <p>Mars</p>
+    </div>
+    <div class="planet" onclick="openPopup('jupiter')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" alt="Jupiter">
+      <p>Jupiter</p>
+    </div>
+    <div class="planet" onclick="openPopup('saturn')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg" alt="Saturn">
+      <p>Saturn</p>
+    </div>
+    <div class="planet" onclick="openPopup('uranus')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" alt="Uranus">
+      <p>Uranus</p>
+    </div>
+    <div class="planet" onclick="openPopup('neptune')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg" alt="Neptune">
+      <p>Neptune</p>
+    </div>
+  </div>
+
+  <!-- Mercury Popup -->
+  <div id="mercury" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('mercury')">&times;</span>
+      <h2>Mercury ☿ (The Swift Planet)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" alt="Mercury">
+      <p>
+        Mercury is the smallest planet and the closest to the Sun. <br><br>
+        It has no atmosphere to retain heat, so temperatures range from extremely hot (430°C) to extremely cold (-180°C). <br><br>
+        A year on Mercury lasts only 88 Earth days. <br><br>
+        Surface: Rocky, with many craters like the Moon. <br><br>
+        Moons: None. <br>
+        Challenge: Harsh temperature swings make it difficult for exploration. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Venus Popup -->
+  <div id="venus" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('venus')">&times;</span>
+      <h2>Venus ♀ (The Hottest Planet)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" alt="Venus">
+      <p>
+        Venus is similar in size to Earth but has a thick atmosphere of CO₂. <br><br>
+        Surface temperature: ~465°C, hotter than Mercury, due to the greenhouse effect. <br><br>
+        A day on Venus is longer than its year (243 Earth days vs. 225 Earth days). <br><br>
+        Moons: None. <br>
+        Advantage: Helps scientists study greenhouse effects. <br>
+        Challenge: Crushing pressure and heat destroy landers quickly. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Earth Popup -->
+  <div id="earth" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('earth')">&times;</span>
+      <h2>Earth 🌍 (The Blue Planet)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" alt="Earth">
+      <p>
+        Earth is the only known planet with life. <br><br>
+        70% of its surface is covered with water. <br><br>
+        Atmosphere: Nitrogen, Oxygen, and traces of other gases. <br><br>
+        Moons: 1 (The Moon). <br>
+        Features: Plate tectonics, magnetic field, and a stable climate. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Mars Popup -->
+  <div id="mars" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('mars')">&times;</span>
+      <h2>Mars ♂ (The Red Planet)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" alt="Mars">
+      <p>
+        Mars is the fourth planet, known for its red color due to iron oxide (rust) on its surface. <br><br>
+        Atmosphere: Thin, mostly CO₂. <br><br>
+        Moons: Phobos and Deimos. <br><br>
+        Features: Olympus Mons (largest volcano), Valles Marineris (huge canyon). <br><br>
+        Interest: Potential past life and future human exploration. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Jupiter Popup -->
+  <div id="jupiter" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('jupiter')">&times;</span>
+      <h2>Jupiter 🪐 (The Gas Giant)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" alt="Jupiter">
+      <p>
+        Largest planet in the solar system. <br><br>
+        Known for the Great Red Spot, a storm lasting for centuries. <br><br>
+        Composition: Mostly Hydrogen and Helium. <br><br>
+        Moons: 90+, including Ganymede (largest in the solar system). <br><br>
+        Strong magnetic field, intense radiation, and many faint rings. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Saturn Popup -->
+  <div id="saturn" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('saturn')">&times;</span>
+      <h2>Saturn ♄ (The Ringed Giant)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg" alt="Saturn">
+      <p>
+        Saturn is famous for its stunning ring system made of ice and rock. <br><br>
+        Composition: Mostly Hydrogen and Helium. <br><br>
+        Moons: 80+, including Titan (thick atmosphere, methane lakes). <br><br>
+        Advantage: Natural laboratory for studying planetary rings. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Uranus Popup -->
+  <div id="uranus" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('uranus')">&times;</span>
+      <h2>Uranus 🔄 (The Sideways Ice Giant)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" alt="Uranus">
+      <p>
+        Third-largest planet, blue-green color. <br><br>
+        Tilt: 98°, rotates on its side. <br><br>
+        Seasons: Each lasts 21 years. <br><br>
+        Composition: Water, ammonia, methane ices. <br><br>
+        Moons: 27. Rings: Dark and faint. <br><br>
+        Notable: Moon Miranda with fractured surface. <br><br>
+        Challenge: Extremely cold, only visited by Voyager 2. <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- Neptune Popup -->
+  <div id="neptune" class="popup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup('neptune')">&times;</span>
+      <h2>Neptune 💨 (The Deep Blue Voyager)</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg" alt="Neptune">
+      <p>
+        The eighth and farthest planet, deep blue Ice Giant. <br><br>
+        Discovered through math prediction. <br><br>
+        Year = 165 Earth years. <br><br>
+        Winds: Fastest in solar system, 2000 km/h. <br><br>
+        Storms: Great Dark Spot. <br><br>
+        Moons: Triton (retrograde, nitrogen geysers). <br><br>
+        Atmosphere: Methane absorbs red, giving blue color. <br><br>
+        Challenge: Coldest planet, only visited by Voyager 2. <br>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function openPopup(id) {
+      document.getElementById(id).style.display = 'block';
+    }
+    function closePopup(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+  </script>
+</body>
+</html>
